@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Parchment</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Say it, and it's written down. A personal to-do list with voice capture.">
+<meta name="theme-color" content="#F4ECE1">
+<meta name="color-scheme" content="only light">
+<meta name="format-detection" content="telephone=no">
+
+<!-- iPhone Home Screen: opens full-screen, without Safari's bars -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Parchment">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+<!-- App icon. The SVG is the original; iOS only accepts PNG for Home Screen icons, so the same drawing is included as a PNG too. -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 180 180%22%3E%3Crect width=%22180%22 height=%22180%22 fill=%22%236E1D23%22/%3E%3Cg transform=%22rotate%2845 90 90%29%22%3E%3Cpath d=%22M87.500 42h5l3 74h-11z%22 fill=%22%23D9AE5F%22/%3E%3Cpath d=%22M83 118h14l3 44q-10 7-20 0z%22 fill=%22%23B5893D%22/%3E%3Cpath d=%22M81.500 114h17v7h-17zM80.500 134h19v5h-19z%22 fill=%22%23E9CB8C%22/%3E%3C/g%3E%3Cpath d=%22M131 25Q134.36 45.64 155 49Q134.36 52.36 131 73Q127.64 52.36 107 49Q127.64 45.64 131 25ZM97 23Q98.26 30.74 106 32Q98.26 33.26 97 41Q95.74 33.26 88 32Q95.74 30.74 97 23ZM150 76Q151.26 83.74 159 85Q151.26 86.26 150 94Q148.74 86.26 141 85Q148.74 83.74 150 76Z%22 fill=%22%23F6E3B8%22/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+
+<!-- Cinzel is used for the title only. Offline, it falls back to Georgia. -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&display=swap" media="print" onload="this.media='all'">
+
+<style>
+:root{
+  --parchment:#F4ECE1; --sheet:#FBF6EE; --edge:#E0D2BD;
+  --ink:#2C221E; --ink-soft:#6B5A4E;
+  --gold:#B5893D; --gold-light:#E3C27E;
+  --burgundy:#6E1D23; --burgundy-deep:#4F1318;
+  --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{background:var(--parchment);-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100dvh;color:var(--ink);font:17px/1.45 var(--sans);color-scheme:only light;overflow-x:clip}
+/* Aged paper: slightly darker toward the edges, with a faint fibre grain */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(120% 90% at 50% 35%,transparent 55%,rgba(181,137,61,.17) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.02 .5' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .33 0 0 0 0 .2 0 0 0 .16 -.02'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E")}
+button,input,textarea{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--burgundy);outline-offset:3px;border-radius:8px}
+svg{display:block}
+.app{max-width:520px;margin:0 auto;
+  padding:calc(env(safe-area-inset-top) + 10px) calc(env(safe-area-inset-right) + 18px) calc(env(safe-area-inset-bottom) + 28px) calc(env(safe-area-inset-left) + 18px)}
+
+header{display:flex;align-items:center;justify-content:space-between}
+h1{margin:0;display:flex;align-items:center;gap:9px;font:600 20px/1 Cinzel,var(--serif)}
+h1 svg{width:26px;height:26px;border-radius:7px}
+.icon-btn{width:44px;height:44px;display:grid;place-items:center;color:var(--ink-soft);border-radius:50%}
+.icon-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.icon-btn:active{background:rgba(181,137,61,.2)}
+#mute{margin-right:-10px}
+#mute .on,#mute[aria-pressed=true] .off{display:none}
+#mute[aria-pressed=true] .on{display:block}
+
+/* Capture */
+.capture{text-align:center;padding:10px 0 22px}
+.seal{position:relative;width:152px;height:152px;margin:0 auto;display:block;border-radius:50%;transition:transform .16s}
+.seal:active{transform:scale(.95)}
+.seal .wax{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 5px 9px rgba(79,19,24,.34))}
+.seal .glyph{position:absolute;inset:0;margin:auto;width:58px;height:58px;fill:none;stroke:#F3DDAE;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.seal .stop{display:none}
+.seal::before,.seal::after{content:"";position:absolute;inset:4px;border-radius:50%;border:2px solid var(--gold);opacity:0;pointer-events:none}
+[data-mic=listening] .seal::before{animation:ring 2s ease-out infinite}
+[data-mic=listening] .seal::after{animation:ring 2s ease-out 1s infinite}
+[data-mic=listening] .seal .mic{display:none}
+[data-mic=listening] .seal .stop{display:block}
+[data-mic=wait] .seal{opacity:.72}
+@keyframes ring{0%{transform:scale(1);opacity:.85}100%{transform:scale(1.36);opacity:0}}
+#status{margin:14px 0 0;font:19px/1.35 var(--serif)}
+#heard{margin:6px auto 0;max-width:30ch;font-size:19px;line-height:1.4;overflow-wrap:anywhere}
+#heard:empty{display:none}
+[data-mic=saved] #status{color:var(--burgundy)}
+form{display:flex;gap:8px;margin-top:18px}
+form input{flex:1;height:48px;padding:0 14px;font-size:17px;background:var(--sheet);border:1px solid var(--edge);border-radius:10px;-webkit-appearance:none;appearance:none}
+form input::placeholder{color:#79685B;opacity:1}
+form input:focus{outline:2px solid var(--gold);outline-offset:0}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;font-weight:600;font-size:16px;white-space:nowrap}
+.btn.solid{background:var(--burgundy);color:#FBF1E2}
+.btn.solid:active{background:var(--burgundy-deep)}
+.btn.quiet{color:var(--burgundy);padding:0 10px}
+form .btn{min-height:48px}
+
+/* Tabs */
+.tabs{display:flex;border-bottom:1px solid #CDB995}
+.tabs button{flex:1 1 auto;min-height:48px;padding:0 6px;font:17px/1 var(--serif);color:var(--ink-soft);position:relative;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:7px}
+.tabs button[aria-selected=true]{color:var(--ink);font-weight:700}
+.tabs button[aria-selected=true]::after{content:"";position:absolute;left:8px;right:8px;bottom:-2px;height:3px;border-radius:2px;background:var(--burgundy)}
+.badge{min-width:23px;height:23px;padding:0 6px;border-radius:12px;background:var(--gold);color:var(--ink);font:700 13px/23px var(--sans);text-align:center}
+
+/* Tasks */
+ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.task{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);padding:6px 8px 4px 4px;background:var(--sheet);border:1px solid var(--edge);border-radius:4px 12px 12px 4px}
+.task.fresh{animation:inked 2.4s ease-out}
+@keyframes inked{0%{opacity:0;box-shadow:0 0 0 3px var(--gold-light)}18%{opacity:1}60%{box-shadow:0 0 0 3px var(--gold-light)}100%{box-shadow:0 0 0 3px transparent}}
+.check{width:44px;height:44px;display:grid;place-items:center;position:relative}
+.check i{width:25px;height:25px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;transition:background .2s}
+.check svg{width:15px;height:15px;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:22;stroke-dashoffset:22;transition:stroke-dashoffset .25s .05s}
+.checked .check i{background:var(--gold-light)}
+.checked .check svg{stroke-dashoffset:0}
+.text{display:block;width:100%;text-align:left;padding:10px 6px 8px 2px;font-size:18px;line-height:1.35;overflow-wrap:anywhere;white-space:pre-wrap}
+.checked .text{color:var(--ink-soft);text-decoration:line-through;text-decoration-color:var(--gold)}
+textarea.text{border:0;background:#fff;border-radius:6px;resize:none;padding-left:8px;outline:2px solid var(--gold)}
+.row{grid-column:2;display:flex;align-items:center;justify-content:flex-end}
+.meta{margin-right:auto;padding-left:2px;font-size:14px;color:var(--ink-soft)}
+.meta.carried{color:var(--burgundy);font-weight:600}
+.row .btn.solid{min-height:40px;margin:2px 0 4px 6px;padding:0 15px}
+.leaving{animation:leave .5s .45s ease-in forwards;pointer-events:none}
+@keyframes leave{to{opacity:0;transform:translateY(-6px)}}
+.spark{position:absolute;left:50%;top:50%;width:11px;height:11px;margin:-5.5px;background:var(--gold);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);pointer-events:none;z-index:2;animation:spark .85s ease-out forwards}
+@keyframes spark{0%{transform:translate(0,0) scale(.2);opacity:1}55%{opacity:1}100%{transform:translate(var(--x),var(--y)) scale(var(--s)) rotate(70deg);opacity:0}}
+.empty{text-align:center;padding:34px 20px 20px;color:var(--ink-soft)}
+.empty b{display:block;margin-bottom:4px;font:20px/1.3 var(--serif);color:var(--ink)}
+.empty p{margin:0 auto;max-width:30ch;font-size:16px}
+#clear{display:block;margin:12px auto 0}
+.note{display:flex;align-items:flex-start;margin:14px 0 0;padding:10px 0 10px 14px;font-size:15px;border:1px dashed var(--gold);border-radius:10px}
+.note p{margin:2px 0;flex:1}
+.note .icon-btn{margin:-8px 0}
+
+footer{margin-top:44px;text-align:center;font-size:14px;color:var(--ink-soft)}
+footer button{min-height:44px;padding:0 10px;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
+
+/* Small mic that follows once the big one scrolls away */
+#mini{position:fixed;z-index:5;left:50%;bottom:calc(env(safe-area-inset-bottom) + 14px);width:68px;height:68px;margin:0 0 0 -34px;opacity:0;visibility:hidden;transform:translateY(20px);transition:.2s}
+#mini .glyph{width:27px;height:27px;stroke-width:1.7}
+.scrolled #mini{opacity:1;visibility:visible;transform:none}
+.scrolled .app{padding-bottom:calc(env(safe-area-inset-bottom) + 96px)}
+#toast{position:fixed;z-index:6;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 16px);max-width:480px;margin:0 auto;display:flex;align-items:center;gap:6px;padding:6px 8px 6px 16px;min-height:52px;background:var(--ink);color:#F8EFE2;border-radius:12px;font-size:16px;line-height:1.35;box-shadow:0 6px 20px rgba(44,34,30,.3);opacity:0;visibility:hidden;transform:translateY(12px);transition:.2s}
+#toast.show{opacity:1;visibility:visible;transform:none}
+.scrolled #toast{bottom:calc(env(safe-area-inset-bottom) + 92px)}
+#toast span{flex:1;overflow-wrap:anywhere;padding:4px 0}
+#toast button{min-height:44px;padding:0 10px;font-weight:700;color:var(--gold-light);white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (max-height:700px){.seal:not(#mini){width:128px;height:128px}.capture{padding-top:2px}}
+@media (max-width:350px){.tabs button{font-size:15.5px;padding:0 3px;gap:5px}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}
+  .spark{display:none}
+  [data-mic=listening] .seal::before{opacity:1;animation:none!important}
+}
+</style>
+</head>
+<body data-mic="idle">
+
+<svg class="sr" aria-hidden="true">
+  <defs>
+    <radialGradient id="waxfill" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#943038"/><stop offset=".55" stop-color="#6E1D23"/><stop offset="1" stop-color="#4F1318"/></radialGradient>
+    <symbol id="wax" viewBox="0 0 160 160">
+      <path fill="url(#waxfill)" d="M151.3 80.0C151.1 89.9 149.5 100.0 146.1 109.4C142.6 118.8 138.0 129.9 130.7 136.3C123.4 142.7 111.8 145.4 102.1 147.9C92.4 150.4 82.2 152.3 72.5 151.4C62.8 150.6 51.7 148.0 43.7 142.9C35.7 137.7 30.0 128.4 24.4 120.4C18.7 112.4 12.3 104.2 9.7 94.9C7.1 85.7 6.9 74.6 8.6 64.8C10.3 55.0 13.5 43.5 19.7 36.2C25.9 28.9 37.2 25.5 46.1 21.2C54.9 16.9 63.5 11.5 72.7 10.5C81.8 9.5 91.4 13.1 101.0 15.5C110.5 17.8 122.3 18.7 130.0 24.5C137.7 30.3 143.7 40.8 147.2 50.1C150.8 59.3 151.5 70.1 151.3 80.0Z"/>
+      <circle cx="80" cy="80" r="54" fill="#651A20" stroke="#4F1318" stroke-width="2.5"/>
+      <path d="M31 101a53 53 0 0 0 98 0" fill="none" stroke="#A5444B" stroke-width="1.6" stroke-linecap="round" opacity=".75"/>
+      <circle cx="80" cy="80" r="47" fill="none" stroke="#B5893D" stroke-width="1" opacity=".65"/>
+    </symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5v3M8.8 21.5h6.4"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.5" fill="#F3DDAE"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 1.8H4.4zM10 21h4M12 5V3"/></symbol>
+    <symbol id="i-bin" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l.9 13h9.2l.9-13M10.2 11v5.5M13.8 11v5.5"/></symbol>
+  </defs>
+</svg>
+
+<div class="app">
+  <header>
+    <h1><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180"><rect width="180" height="180" fill="#6E1D23"/><g transform="rotate(45 90 90)"><path d="M87.500 42h5l3 74h-11z" fill="#D9AE5F"/><path d="M83 118h14l3 44q-10 7-20 0z" fill="#B5893D"/><path d="M81.500 114h17v7h-17zM80.500 134h19v5h-19z" fill="#E9CB8C"/></g><path d="M131 25Q134.36 45.64 155 49Q134.36 52.36 131 73Q127.64 52.36 107 49Q127.64 45.64 131 25ZM97 23Q98.26 30.74 106 32Q98.26 33.26 97 41Q95.74 33.26 88 32Q95.74 30.74 97 23ZM150 76Q151.26 83.74 159 85Q151.26 86.26 150 94Q148.74 86.26 141 85Q148.74 83.74 150 76Z" fill="#F6E3B8"/></svg>Parchment</h1>
+    <button id="mute" class="icon-btn" type="button" aria-pressed="false" aria-label="Mute spoken read-back">
+      <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.5zM15.500 9a4.200 4.200 0 0 1 0 6M18.200 6.500a8 8 0 0 1 0 11"/></svg>
+      <svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.5zM16 9.500l5 5M21 9.500l-5 5"/></svg>
+    </button>
+  </header>
+
+  <main>
+    <section class="capture" aria-label="Capture a thought">
+      <button id="mic" class="seal" type="button" aria-label="Start talking">
+        <svg class="wax" aria-hidden="true"><use href="#wax"/></svg>
+        <svg class="glyph mic" aria-hidden="true"><use href="#i-mic"/></svg>
+        <svg class="glyph stop" aria-hidden="true"><use href="#i-stop"/></svg>
+      </button>
+      <p id="status" role="status">Tap and say it</p>
+      <p id="heard"></p>
+      <form id="form" autocomplete="off">
+        <label class="sr" for="box">Write a thought</label>
+        <input id="box" type="text" placeholder="Or write it here" enterkeyhint="done" autocapitalize="sentences" maxlength="500">
+        <button class="btn solid" type="submit">Add</button>
+      </form>
+    </section>
+
+    <div class="tabs" role="tablist" aria-label="Lists">
+      <button type="button" role="tab" id="tab-inbox" aria-controls="panel" data-tab="inbox">Owl Post<span class="badge" id="badge" hidden></span></button>
+      <button type="button" role="tab" id="tab-today" aria-controls="panel" data-tab="today">Today’s Quests</button>
+      <button type="button" role="tab" id="tab-done" aria-controls="panel" data-tab="done">Done</button>
+    </div>
+    <div class="note" id="install" hidden>
+      <p>Add this to your Home Screen before you start: tap Share, then Add to Home Screen. Tasks saved here in Safari don’t carry over.</p>
+      <button class="icon-btn" id="install-x" type="button" aria-label="Dismiss"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
+    </div>
+    <section id="panel" role="tabpanel" aria-labelledby="tab-inbox">
+      <ul id="list"></ul>
+      <div class="empty" id="empty" hidden><b></b><p></p></div>
+      <button class="btn quiet" id="clear" type="button" hidden>Clear finished tasks</button>
+    </section>
+  </main>
+
+  <footer>
+    <button id="export" type="button">Export backup</button>
+    <button id="import" type="button">Import backup</button>
+    <input id="file" type="file" accept=".json,application/json,text/plain" hidden>
+  </footer>
+</div>
+
+<button id="mini" class="seal" type="button" aria-label="Start talking">
+  <svg class="wax" aria-hidden="true"><use href="#wax"/></svg>
+  <svg class="glyph" aria-hidden="true"><use href="#i-mic"/></svg>
+</button>
+<div id="toast" role="status"><span></span><button type="button" hidden></button></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const KEY = 'parchment.v1', DRAFT = 'parchment.draft';
+const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const MOBILE = IOS || /Android/.test(navigator.userAgent);
+const STANDALONE = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+const MIN = 60000;
+
+/* ---------- Saved data ---------- */
+let state = { tasks: [], muted: false, hintSeen: false };
+const isTask = t => t && typeof t.text === 'string' && t.text.trim() && ['inbox', 'today', 'done'].includes(t.status);
+const tidy = t => ({ id: String(t.id || newId()), text: t.text, status: t.status, created: +t.created || Date.now(), moved: +t.moved || +t.created || Date.now(), updated: +t.updated || 0 });
+function load() {
+  let raw = null;
+  try {
+    raw = localStorage.getItem(KEY);
+    if (!raw) return;
+    const d = JSON.parse(raw);
+    state = { tasks: (d.tasks || []).filter(isTask).map(tidy), muted: !!d.muted, hintSeen: !!d.hintSeen };
+  } catch (e) {
+    // Unreadable data is set aside, never overwritten
+    try { if (raw) localStorage.setItem(KEY + '.damaged', raw); } catch (_) {}
+  }
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); }
+  catch (e) { toast('Couldn’t save on this device. Export a backup now.', 'Export', exportBackup, 15000); }
+}
+const draft = v => { try { v ? localStorage.setItem(DRAFT, v) : localStorage.removeItem(DRAFT); } catch (e) {} };
+function newId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+
+/* ---------- Tasks ---------- */
+let tab = 'inbox', fresh = null;
+const find = id => state.tasks.find(t => t.id === id);
+const clean = s => { s = s.replace(/\s+/g, ' ').trim(); return s.charAt(0).toUpperCase() + s.slice(1); };
+function addTask(text) {
+  text = clean(text);
+  if (!text) return null;
+  const now = Date.now(), t = { id: newId(), text, status: 'inbox', created: now, moved: now, updated: now };
+  state.tasks.unshift(t);
+  save(); fresh = t.id; show('inbox'); fresh = null;
+  return t;
+}
+function patch(id, change) {
+  const t = find(id); if (!t) return;
+  Object.assign(t, change, { updated: Date.now() });
+  save(); render();
+}
+function move(id, status, msg) {
+  const t = find(id); if (!t) return;
+  const before = { status: t.status, moved: t.moved };
+  patch(id, { status, moved: Date.now() });
+  if (msg) toast(msg, 'Undo', () => patch(id, before));
+}
+function remove(ids, msg) {
+  const old = state.tasks;
+  state.tasks = old.filter(t => !ids.includes(t.id));
+  save(); render();
+  toast(msg, 'Undo', () => {
+    // Put the removed ones back without losing anything added since
+    const gone = old.filter(t => ids.includes(t.id) && !find(t.id));
+    state.tasks = state.tasks.concat(gone).sort((a, b) => b.created - a.created);
+    save(); render();
+  });
+}
+const dayStart = ts => new Date(ts).setHours(0, 0, 0, 0);
+const daysAgo = ts => Math.round((dayStart(Date.now()) - dayStart(ts)) / 86400000);
+function when(ts) {
+  const m = Math.floor((Date.now() - ts) / MIN), d = daysAgo(ts);
+  if (m < 1) return 'Just now';
+  if (d < 1) return m < 60 ? m + ' min ago' : Math.floor(m / 60) + ' hr ago';
+  return d === 1 ? 'Yesterday' : d + ' days ago';
+}
+
+/* ---------- Drawing the list ---------- */
+const EMPTY = {
+  inbox: ['Nothing to sort', 'New thoughts land here the moment you say them.'],
+  today: ['No quests yet', 'Move something over from Owl Post when you’re ready to do it.'],
+  done: ['Nothing finished yet', 'Quests you check off are kept here.']
+};
+function el(tag, cls, props) { const n = document.createElement(tag); if (cls) n.className = cls; if (tag === 'button') n.type = 'button'; return Object.assign(n, props); }
+function icon(name) {
+  const NS = 'http://www.w3.org/2000/svg', s = document.createElementNS(NS, 'svg'), u = document.createElementNS(NS, 'use');
+  s.setAttribute('aria-hidden', 'true'); u.setAttribute('href', '#' + name); s.append(u); return s;
+}
+function iconBtn(name, label, fn) { const b = el('button', 'icon-btn', { onclick: fn }); b.setAttribute('aria-label', label); b.append(icon(name)); return b; }
+
+function card(t) {
+  const li = el('li', 'task' + (t.status === 'done' ? ' checked' : '') + (t.id === fresh ? ' fresh' : ''));
+  const check = el('button', 'check', { onclick: () => t.status === 'done' ? move(t.id, 'today', 'Back in Today’s Quests') : complete(t.id, li, check) });
+  check.setAttribute('aria-label', (t.status === 'done' ? 'Mark not done: ' : 'Mark done: ') + t.text);
+  check.innerHTML = '<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></i>';
+  const text = el('button', 'text', { textContent: t.text, onclick: () => t.status !== 'done' && edit(t, text) });
+  if (t.status !== 'done') text.setAttribute('aria-label', t.text + '. Edit');
+  const row = el('div', 'row'), meta = el('span', 'meta');
+  const age = daysAgo(t.moved);
+  if (t.status === 'today') {
+    if (age > 0) { meta.textContent = age === 1 ? 'From yesterday' : 'From ' + age + ' days ago'; meta.classList.add('carried'); }
+  } else meta.textContent = when(t.status === 'done' ? t.moved : t.created);
+  row.append(meta);
+  if (t.status === 'today') row.append(el('button', 'btn quiet', { textContent: 'Not today', onclick: () => move(t.id, 'inbox', 'Back in Owl Post') }));
+  if (t.status !== 'done') row.append(iconBtn('i-bell', 'Remind me: ' + t.text, () => remind(t)));
+  row.append(iconBtn('i-bin', 'Delete: ' + t.text, () => remove([t.id], 'Deleted')));
+  if (t.status === 'inbox') row.append(el('button', 'btn solid', { textContent: 'Today', ariaLabel: 'Move to Today: ' + t.text, onclick: () => move(t.id, 'today', 'Added to Today’s Quests') }));
+  li.append(check, text, row);
+  return li;
+}
+function render() {
+  if (document.activeElement && document.activeElement.tagName === 'TEXTAREA') return; // don't interrupt an edit
+  const items = state.tasks.filter(t => t.status === tab);
+  if (tab === 'today') items.sort((a, b) => dayStart(a.moved) - dayStart(b.moved) || b.moved - a.moved);
+  if (tab === 'done') items.sort((a, b) => b.moved - a.moved);
+  $('list').replaceChildren(...items.map(card));
+  $('empty').hidden = items.length > 0;
+  $('empty').firstChild.textContent = EMPTY[tab][0];
+  $('empty').lastChild.textContent = EMPTY[tab][1];
+  $('clear').hidden = tab !== 'done' || !items.length;
+  const n = state.tasks.filter(t => t.status === 'inbox').length;
+  $('badge').hidden = !n; $('badge').textContent = n;
+  $('tab-inbox').setAttribute('aria-label', n ? 'Owl Post, ' + n + ' to sort' : 'Owl Post');
+  document.querySelectorAll('[data-tab]').forEach(b => { const on = b.dataset.tab === tab; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
+  $('panel').setAttribute('aria-labelledby', 'tab-' + tab);
+  $('mute').setAttribute('aria-pressed', state.muted);
+  $('mute').setAttribute('aria-label', state.muted ? 'Turn spoken read-back on' : 'Mute spoken read-back');
+}
+function show(name) { tab = name; render(); }
+
+function complete(id, li, check) {
+  if (li.classList.contains('leaving')) return;
+  li.classList.add('checked', 'leaving');
+  for (let i = 0; i < 9; i++) {
+    const a = i / 9 * 6.283 + Math.random() * .5, r = 26 + Math.random() * 26, s = el('span', 'spark');
+    s.style.setProperty('--x', Math.cos(a) * r + 'px'); s.style.setProperty('--y', Math.sin(a) * r + 'px'); s.style.setProperty('--s', .6 + Math.random() * .7);
+    check.append(s);
+  }
+  // Saved straight away; only the redraw waits for the sparkle
+  const t = find(id), before = { status: t.status, moved: t.moved };
+  Object.assign(t, { status: 'done', moved: Date.now(), updated: Date.now() }); save();
+  setTimeout(() => { render(); toast('Quest complete', 'Undo', () => patch(id, before)); }, 950);
+}
+function edit(t, node) {
+  const ta = el('textarea', 'text', { value: t.text, rows: 1, maxLength: 500 });
+  ta.setAttribute('aria-label', 'Edit task'); ta.enterKeyHint = 'done';
+  const fit = () => { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; };
+  let closed = false;
+  const close = keep => {
+    if (closed) return; closed = true;
+    const v = clean(ta.value); ta.blur(); ta.replaceWith(node);
+    if (keep && v && v !== t.text) patch(t.id, { text: v }); else render();
+  };
+  ta.oninput = fit; ta.onblur = () => close(true);
+  ta.onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); close(true); } if (e.key === 'Escape') close(false); };
+  node.replaceWith(ta); fit(); ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
+}
+
+/* ---------- Messages at the bottom ---------- */
+let toastTimer;
+function toast(msg, action, fn, ms = 6000) {
+  const box = $('toast'), b = box.lastChild;
+  box.firstChild.textContent = msg; b.hidden = !action; b.textContent = action || '';
+  b.onclick = () => { box.classList.remove('show'); fn && fn(); };
+  box.classList.add('show'); clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => box.classList.remove('show'), ms);
+}
+
+/* ---------- Speaking ---------- */
+const synth = window.speechSynthesis;
+let utter; // held here so the browser can't discard it mid-sentence
+function say(text, volume, done) {
+  if (!synth || !window.SpeechSynthesisUtterance) { done && done(); return; }
+  if (synth.speaking || synth.pending) synth.cancel();
+  let called = false;
+  const finish = () => { if (!called) { called = true; done && done(); } };
+  const u = utter = new SpeechSynthesisUtterance(text);
+  u.lang = navigator.language || 'en-US'; u.volume = volume; u.onend = u.onerror = finish;
+  if (done) setTimeout(finish, 1500);
+  synth.speak(u);
+}
+const readBack = t => { if (!state.muted) say('Noted on your parchment: ' + t.text, 1); };
+
+/* ---------- Listening ----------
+   iOS 27 has a known fault (WebKit bug 321436): in Home Screen apps the
+   microphone can go deaf after the first dictation. People who hit it report
+   that two things avoid it, so on iPhone this code
+     1. speaks one short word before each recording, and
+     2. lets a recording end by itself where it can, not cutting it off.
+   Your task is saved the instant you tap to finish, either way. */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let ses = null, misses = 0, statusTimer;
+function mic(mode, status, heard = '') {
+  clearTimeout(statusTimer);
+  document.body.dataset.mic = mode;
+  $('status').textContent = status; $('heard').textContent = heard;
+  $('mic').setAttribute('aria-label', mode === 'listening' ? 'Finish and save' : 'Start talking');
+}
+const idle = () => mic('idle', 'Tap and say it');
+
+function tapMic() {
+  if (document.body.classList.contains('scrolled')) scrollTo({ top: 0, behavior: 'smooth' });
+  if (!SR) { mic('idle', 'This browser can’t turn speech into text. Tap the box and use the mic key on your keyboard.'); $('box').focus(); return; }
+  if (!ses) return begin();
+  if (ses.phase === 'wait') { const s = ses; ses = null; s.over = true; if (synth) synth.cancel(); return idle(); }
+  if (ses.phase === 'listening') return stopTalking(ses);
+  if (ses.task) { end(ses, true); begin(); } // another thought straight after the last
+}
+function begin() {
+  const s = ses = { phase: 'wait', text: '', task: null, rec: null, error: '', over: false, timers: [] };
+  mic('wait', 'One moment…');
+  if (IOS) say('Yes?', state.muted ? 0 : 1, () => record(s));
+  else { if (synth) synth.cancel(); record(s); }
+}
+function record(s) {
+  if (s.over || ses !== s) return;
+  const r = s.rec = new SR();
+  r.lang = navigator.language || 'en-US'; r.interimResults = true; r.continuous = !MOBILE; r.maxAlternatives = 1;
+  r.onstart = () => {
+    if (s.over || s.phase !== 'wait') return;
+    s.phase = 'listening'; mic('listening', 'Listening. Tap to finish.');
+    s.timers.push(setTimeout(() => { if (s.phase === 'listening' && !s.text) $('status').textContent = 'Nothing heard yet. Keep talking, or write it below.'; }, 7000));
+  };
+  r.onresult = e => {
+    if (s.over) return;
+    let text = '';
+    for (const res of e.results) text = (text.trim() + ' ' + res[0].transcript).trim();
+    if (!text) return;
+    s.text = text;
+    if (s.task) { // last words arriving just after the tap
+      const t = find(s.task.id);
+      if (t && t.text === s.task.text && clean(text) !== t.text) { patch(t.id, { text: clean(text) }); s.task = { ...t }; $('heard').textContent = t.text; }
+    } else { draft(text); $('heard').textContent = text; if (s.phase === 'listening') $('status').textContent = 'Listening. Tap to finish.'; }
+  };
+  r.onerror = e => { s.error = e.error || 'unknown'; };
+  r.onend = () => { s.ended = true; end(s); };
+  try { r.start(); } catch (e) { s.error = 'start'; return end(s); }
+  s.timers.push(setTimeout(() => { if (s.phase === 'wait') { s.error = s.error || 'start'; end(s); } }, 20000)); // leaves time to answer the permission prompts
+}
+function keep(s) {
+  if (s.task || !s.text) return;
+  const t = addTask(s.text); draft('');
+  if (t) { s.task = { ...t }; misses = 0; mic('saved', 'Noted on your parchment', t.text); }
+}
+function stopTalking(s) {
+  s.phase = 'settling';
+  if (s.text) keep(s); else mic('wait', 'Catching your words…');
+  if (IOS) s.timers.push(setTimeout(() => end(s), 3000));
+  else { try { s.rec.stop(); } catch (e) {} s.timers.push(setTimeout(() => end(s), 2500)); }
+}
+function end(s, quiet) {
+  if (s.over) return;
+  s.over = true; s.phase = 'over'; s.timers.forEach(clearTimeout);
+  if (s.rec) { s.rec.onstart = s.rec.onresult = s.rec.onerror = s.rec.onend = null; if (!s.ended) try { s.rec.abort(); } catch (e) {} }
+  if (ses === s) ses = null;
+  keep(s);
+  if (s.task) {
+    if (quiet) return;
+    statusTimer = setTimeout(idle, 6000);
+    const t = find(s.task.id); if (t) setTimeout(() => !ses && readBack(t), 150);
+    return;
+  }
+  misses++;
+  const why = {
+    'not-allowed': 'The microphone is blocked. Allow it in Settings, or write it below.',
+    'service-not-allowed': 'Speech is switched off. Turn on Dictation in Settings, General, Keyboard. For now, write it below.',
+    'audio-capture': 'No microphone found. Write it below.',
+    'network': 'Speech needs a connection right now. Write it below.'
+  }[s.error];
+  mic('idle', why || (IOS && misses > 1
+    ? 'The iPhone’s speech service may be stuck. Swipe this app closed and reopen it, or tap the box and use the mic key on your keyboard.'
+    : 'Didn’t catch that. Tap to try again, or write it below.'));
+}
+
+/* ---------- Reminders ---------- */
+const pad = n => String(n).padStart(2, '0');
+const utc = d => d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate()) + 'T' + pad(d.getUTCHours()) + pad(d.getUTCMinutes()) + '00Z';
+function fold(line) { // calendar files allow at most 75 bytes a line
+  const enc = new TextEncoder(); let out = '', n = 0;
+  for (const ch of line) { const b = enc.encode(ch).length; if (n + b > 73) { out += '\r\n '; n = 1; } out += ch; n += b; }
+  return out;
+}
+function calendarFile(t, start) {
+  const text = t.text.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Parchment//To-do//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+    'BEGIN:VEVENT', 'UID:' + t.id + '-' + start.getTime() + '@parchment', 'DTSTAMP:' + utc(new Date()),
+    'DTSTART:' + utc(start), 'DTEND:' + utc(new Date(+start + 15 * MIN)), 'SUMMARY:' + text,
+    'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + text, 'TRIGGER:-PT15M', 'END:VALARM',
+    'END:VEVENT', 'END:VCALENDAR'].map(fold).join('\r\n') + '\r\n';
+}
+function openLink(href, name) {
+  const a = el('a', '', { href }); if (name) a.download = name; else a.target = '_self';
+  document.body.append(a); a.click(); a.remove();
+}
+function download(text, type, name) {
+  const url = URL.createObjectURL(new Blob([text], { type }));
+  openLink(url, name); setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+async function share(text, type, name) { // true if the share sheet took it (or was dismissed)
+  try {
+    const files = [new File([text], name, { type })];
+    if (!navigator.canShare || !navigator.canShare({ files })) return false;
+    await navigator.share({ files }); return true;
+  } catch (e) { return e.name === 'AbortError'; }
+}
+function remind(t) {
+  // Event in 30 minutes with a 15-minute alert, so the phone pings 15 minutes from now
+  const start = new Date(Math.ceil((Date.now() + 30 * MIN) / MIN) * MIN), ping = new Date(+start - 15 * MIN);
+  const ics = calendarFile(t, start), name = 'reminder.ics', type = 'text/calendar';
+  const at = ping.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  if (IOS) {
+    // Home Screen apps can't download files, but this opens the Add to Calendar sheet
+    toast('Tap Add in Calendar. It will ping you at ' + at + '.', 'Didn’t open?', async () => { if (!await share(ics, type, name)) download(ics, type, name); }, 12000);
+    openLink('data:text/calendar;charset=utf-8,' + encodeURIComponent(ics));
+  } else {
+    download(ics, type, name);
+    toast('Open the downloaded file to add it. It will ping you at ' + at + '.');
+  }
+}
+
+/* ---------- Backup ---------- */
+async function exportBackup() {
+  const d = new Date(), name = 'parchment-backup-' + d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + '.json';
+  const text = JSON.stringify({ app: 'parchment', version: 1, exported: d.toISOString(), muted: state.muted, tasks: state.tasks }, null, 2);
+  if (IOS && await share(text, 'application/json', name)) return;
+  download(text, 'application/json', name);
+  toast('Backup made with ' + count(state.tasks.length));
+}
+const count = n => n + (n === 1 ? ' task' : ' tasks');
+async function importBackup(file) {
+  let list;
+  try { const d = JSON.parse(await file.text()); list = Array.isArray(d) ? d : d.tasks; if (!Array.isArray(list)) throw 0; }
+  catch (e) { return toast('That isn’t a Parchment backup. Pick a file named parchment-backup.'); }
+  // Merges: nothing on this phone is removed, and the newer copy of a task wins
+  const before = JSON.stringify(state.tasks); let changed = 0;
+  for (const t of list.filter(isTask).map(tidy)) {
+    const mine = find(t.id);
+    if (!mine) { state.tasks.push(t); changed++; } else if (t.updated > mine.updated) { Object.assign(mine, t); changed++; }
+  }
+  state.tasks.sort((a, b) => b.created - a.created);
+  save(); render();
+  if (changed) toast('Brought in ' + count(changed), 'Undo', () => { state.tasks = JSON.parse(before); save(); render(); });
+  else toast('Everything in that backup is already here');
+}
+
+/* ---------- Wiring ---------- */
+$('mic').onclick = $('mini').onclick = tapMic;
+$('form').onsubmit = e => {
+  e.preventDefault();
+  if (addTask($('box').value)) { $('box').value = ''; $('box').blur(); if (!ses) { mic('saved', 'Noted on your parchment'); statusTimer = setTimeout(idle, 4000); } }
+  else $('box').focus();
+};
+$('mute').onclick = () => {
+  state.muted = !state.muted; if (state.muted && synth) synth.cancel();
+  save(); render(); toast(state.muted ? 'Read-back is off' : 'Read-back is on', null, null, 2500);
+};
+document.querySelectorAll('[data-tab]').forEach((b, i, all) => {
+  b.onclick = () => show(b.dataset.tab);
+  b.onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { const n = all[(i + d + 3) % 3]; show(n.dataset.tab); n.focus(); } };
+});
+$('clear').onclick = () => { const ids = state.tasks.filter(t => t.status === 'done').map(t => t.id); remove(ids, 'Cleared ' + count(ids.length)); };
+$('export').onclick = exportBackup;
+$('import').onclick = () => $('file').click();
+$('file').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) importBackup(f); };
+$('install-x').onclick = () => { state.hintSeen = true; save(); $('install').hidden = true; };
+const watcher = new IntersectionObserver(([e]) => document.body.classList.toggle('scrolled', !e.isIntersecting));
+watcher.observe($('mic'));
+addEventListener('storage', e => { if (e.key === KEY) { load(); render(); } });
+
+// Whatever needs sorting comes up first
+const surface = () => { const has = s => state.tasks.some(t => t.status === s); show(has('inbox') || !has('today') ? 'inbox' : 'today'); };
+let hiddenAt = 0;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { hiddenAt = Date.now(); if (ses && ses.phase !== 'wait') end(ses, true); }
+  else { if (!ses) idle(); Date.now() - hiddenAt > 20 * MIN ? surface() : render(); }
+});
+
+load();
+// If the app was closed mid-sentence, what it had heard is still saved
+try { const d = localStorage.getItem(DRAFT); if (d) { draft(''); addTask(d); toast('Recovered your last thought'); } } catch (e) {}
+surface();
+setInterval(() => { if (!document.hidden && !document.querySelector('.leaving')) render(); }, MIN);
+$('install').hidden = !(IOS && !STANDALONE && !state.hintSeen);
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+
+// Install details for Android and desktop. iPhone uses the tags at the top.
+if (!IOS && location.protocol === 'https:') {
+  const here = location.origin + location.pathname;
+  const manifest = { name: 'Parchment', short_name: 'Parchment', id: here, start_url: here, scope: here, display: 'standalone', background_color: '#F4ECE1', theme_color: '#F4ECE1',
+    icons: [{ src: document.querySelector('link[rel=icon]').href, sizes: 'any', type: 'image/svg+xml' }, { src: document.querySelector('link[rel=apple-touch-icon]').href, sizes: '180x180', type: 'image/png' }] };
+  document.head.append(el('link', '', { rel: 'manifest', href: 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify(manifest)) }));
+}
+}
+</script>
+</body>
+</html>
